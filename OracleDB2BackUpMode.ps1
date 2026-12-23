@@ -42,7 +42,7 @@ At last stop Listener.
 
 .EXAMPLE
 
-.\OracleDB2BackUpMode -oracleSerivce MCDB -BackUpFlagPath ..\Flag\BackUp.FLG -NoStopListener -ExecUser FOO -ExecUserPassword BAR -PasswordAuthorization
+.\OracleDB2BackUpMode -OracleService MCDB -BackUpFlagPath ..\Flag\BackUp.FLG -NoStopListener -ExecUser FOO -ExecUserPassword BAR -PasswordAuthorization
 
 Switch all tables of Oracle SID MCDB to Backup Mode.
 Authentification to connecting to Oracle is used password authentification.
@@ -619,13 +619,13 @@ Push-Location $OracleHomeBinPath
 
     Switch -Regex ($listenerStatus) { 
 
-        '(インスタンスがあります|has \d+ instance\(s\))' {
+        '(繧､繝ｳ繧ｹ繧ｿ繝ｳ繧ｹ縺後≠繧翫∪縺處has \d+ instance\(s\))' {
 
             Write-Log -EventID $InfoEventID -Type Information -Message "Listener is running."
             $needToStopListener = $TRUE
             }
 
-        '(リスナーがありません|no listener)' {
+        '(繝ｪ繧ｹ繝翫�ｼ縺後≠繧翫∪縺帙ｓ|no listener)' {
             Write-Log -EventID $InfoEventID -Type Information -Message "Listener is stopped."
             $needToStopListener = $FALSE
             }   
