@@ -356,7 +356,7 @@ process {
 
                 Write-log -Id $SuccessEventID -Type Information -Message "Archive OK"
 
-            } elese {
+            } else {
 
                 Write-log -Id $ErrorEventID -Type Error -Message "Archive is corrupted."
 
