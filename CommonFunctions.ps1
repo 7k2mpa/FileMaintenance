@@ -1137,7 +1137,7 @@ Push-Location $OracleHomeBinPath
 
     IF ($PasswordAuthorization) {
 
-        $invokeResult.Log = $SQLCommand | SQLPlus.exe $ExecUser/$ExecUserPassword@OracleSerivce as sysdba
+        $invokeResult.Log = $SQLCommand | SQLPlus.exe $ExecUser/$ExecUserPassword@OracleService as sysdba
 
         } else {
         $invokeResult.log = $SQLCommand | SQLPlus.exe / as sysdba
