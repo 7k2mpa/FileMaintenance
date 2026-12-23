@@ -1,5 +1,5 @@
 #Requires -Version 3.0
-#If you want to use '-PreAction compress or archive' option in FileMaintenance.ps1, install WMF 5.0 or later, and place '#Requires -Version 5.0' insted of '#Requires -Version 3.0'
+#If you want to use '-PreAction compress or archive' option in FileMaintenance.ps1, install WMF 5.0 or later, and place '#Requires -Version 5.0' instead of '#Requires -Version 3.0'
 #If you want to use '-PreAction compress or archive' option with 7-Zip in FileMaintenance.ps1, do not need to replace.
 
 <#
@@ -15,30 +15,30 @@ This script uses cmdlet Compress-Archive in Invoke-Action function for compressi
 
 But cmdlet Compress-Archive can not handle wild card characters bracket[] for destination path correctly, you should install 7-Zip. This script can use 7-Zip for compress or archive also.
 
-If you want to use '-PreAction compress or archive' option in FileMaintenance.ps1 without installing 7-Zip, install WMF 5.0 or later, and place '#Requires -Version 5.0' insted of '#Requires -Version 3.0'
+If you want to use '-PreAction compress or archive' option in FileMaintenance.ps1 without installing 7-Zip, install WMF 5.0 or later, and place '#Requires -Version 5.0' instead of '#Requires -Version 3.0'
 
 If you can install 7-Zip for compress or archive, do not need to replace.
 
 You can get the version of this script with '.\CommonFunctions.ps1 -verbose'.
 
 
-Use commented definitions blow 'Param()' section  for setting variables of log path and etc.
-You can specify parameters colletively in CommonFunctions.ps1
+Use commented definitions below 'Param()' section  for setting variables of log path and etc.
+You can specify parameters collectively in CommonFunctions.ps1
 
 Specification priority is
 
 
 HIGH
 
- definitions blow Param() section in CommonFunctions.ps1
+ definitions below Param() section in CommonFunctions.ps1
  arguments of the script
- param section in the scipt
+ param section in the script
 
 LOW
 
 
-The scripts have validation functions, but spcification in param section dose not validate.
-Remind that dose not specify invalid parameter in param section.
+The scripts have validation functions, but specification in param section does not validate.
+Remind that does not specify invalid parameter in param section.
 
 
 
@@ -148,7 +148,7 @@ Validate magnitude relation of the return codes in parameter section.
 .DESCRIPTION
 Validate magnitude relation of the return codes in parameter section.
 
-If might be $ErrorReturnCode = 0 , terminate with Exit 1 when an error occure.
+If might be $ErrorReturnCode = 0 , terminate with Exit 1 when an error occur.
 #>
     IF (-not(($InternalErrorReturnCode -ge $WarningReturnCode) -and ($ErrorReturnCode -ge $WarningReturnCode) -and ($WarningReturnCode -ge $NormalReturnCode))) {
 
@@ -167,8 +167,8 @@ Test existence of the event source in Windows Event Log.
 .DESCRIPTION
 Test existence of the event source in Windows Event Log.
 
-Regist the new event source if the event source dose not exist.
-If might not be able to output event log in sepcified event source, thus force to output log in the console.
+Register the new event source if the event source does not exist.
+If might not be able to output event log in specified event source, thus force to output log in the console.
 #>
     IF ($Log2EventLog) {
 
@@ -181,12 +181,12 @@ If might not be able to output event log in sepcified event source, thus force t
            
                 New-EventLog -LogName $EventLogLogName -Source $ProviderName  -ErrorAction Stop
                 $ForceConsoleEventLog = $TRUE    
-                Write-Log -EventId $InfoEventID -Type Information -Message "Regist a new source event [$($ProviderName)] to [$($EventLogLogName)]"
+                Write-Log -EventId $InfoEventID -Type Information -Message "Register a new source event [$($ProviderName)] to [$($EventLogLogName)]"
                 }
         }
         Catch [Exception] {
-        Write-Log -EventId $ErrorEventID -Type Error -Message ("Failed to regist new source event because no source $($ProviderName) exists in event log, " +
-            "must have administrator privilage for registring a new source. Start PowerShell with administrator privilage and run the script again.")
+        Write-Log -EventId $ErrorEventID -Type Error -Message ("Failed to register new source event because no source $($ProviderName) exists in event log, " +
+            "must have administrator privilege for registering a new source. Start PowerShell with administrator privilege and run the script again.")
         Write-Log -EventId $ErrorEventID -Type Error -Message "Execution Error Message : $Error[0]"
         Exit $ErrorReturnCode
         }
@@ -338,7 +338,7 @@ process {
             IF ($LASTEXITCODE -ne 0) {
 
                 $errorOccurredINexe = $TRUE
-                Throw "error occure in 7-Zip"            
+                Throw "error occur in 7-Zip"            
                 }
             }
  
@@ -362,14 +362,14 @@ process {
 
                 $errorDetail = $testResult
 
-                Throw "error occure in 7-Zip" 
+                Throw "error occur in 7-Zip" 
             }
 
 
         IF ($LASTEXITCODE -ne 0) {
 
             $errorOccurredINexe = $TRUE
-            Throw "error occure in 7-Zip"            
+            Throw "error occur in 7-Zip"            
             }                
 
         }    
@@ -400,7 +400,7 @@ process {
             Return
             }
 
-        #Continue���Ȃ��ꍇ�͏I�������֐i��
+        #Continue   Ȃ  ꍇ ͏I       ֐i  
         IF ($ForceEndLoop) {
             $Script:ErrorFlag = $TRUE
             $Script:ForceFinalize = $TRUE
@@ -432,14 +432,14 @@ function ConvertTo-AbsolutePath {
 Validate, Normalize and Convert to absolute path format.
 
 .DESCRIPTION
-This function validates, nomamalize path input, and convert to absolute format.
+This function validates, normalize path input, and convert to absolute format.
 
 The validation includes null, empty, drive letter, Windows reserved words, wild cards asterisk* and question?
-The nomalization includes replacing separator slash/ with back slash\ , consentive separator such as \\ , delete \ placed in ending directory path.
+The normalization includes replacing separator slash/ with back slash\ , consentive separator such as \\ , delete \ placed in ending directory path.
 
-Relative, absolute, UNC path format are coverted to absolute path format.
+Relative, absolute, UNC path format are converted to absolute path format.
 
-If fail to validation, the fuction call function Finalize.
+If fail to validation, the function call function Finalize.
 
 Characters bracket[] in PowerShell will be processed as wild cards.
 But in the function path input is processed literally, characters bracket[] in the path must not be escaped. 
@@ -482,7 +482,7 @@ Process {
         Finalize $ErrorReturnCode    
         }          
 
-#Windows file system allows slash / for path separater. But for processing convert / to \
+#Windows file system allows slash / for path separator. But for processing convert / to \
 
     $Path = $Path.Replace('/','\')
 
@@ -499,7 +499,7 @@ Process {
 
     IF (($Path | Split-Path -noQualifier) -match '(\/|:|\?|`"|<|>|\||\*)') {
     
-        Write-Log -Type Error -Id $ErrorEventID -Message "$Name may contain characters that can not use by NTFS  such as BackSlash/ Colon: Question? DoubleQuote`" less or greater than<> astarisk* pipe| "
+        Write-Log -Type Error -Id $ErrorEventID -Message "$Name may contain characters that can not use by NTFS  such as BackSlash/ Colon: Question? DoubleQuote`" less or greater than<> asterisk* pipe| "
         Finalize $ErrorReturnCode
         }
 
@@ -552,7 +552,7 @@ Process {
     }
 
 
-#If the path ends with separte character \ , delete the ending character.
+#If the path ends with separate character \ , delete the ending character.
 
     IF ($Path.EndsWith('\')) {
     
@@ -606,7 +606,7 @@ Check existence of specified Windows Service
 Specify Windows service to test.
 
 .PARAMETER NoMessage
-Specify if you want to supress log message.
+Specify if you want to suppress log message.
 
 .INPUT
 System.String
@@ -631,7 +631,7 @@ process {
 
     IF ($service.Status -Match "^$") {
         IF (-not($NoMessage)) {
-            Write-Log -Id $InfoEventID -Type Information -Message "Service [$($ServiceName)] dose not exist."
+            Write-Log -Id $InfoEventID -Type Information -Message "Service [$($ServiceName)] does not exist."
             }
         Write-Output $FALSE
 
@@ -655,9 +655,9 @@ Get service status in which running or stopped.
 
 .DESCRIPTION
 Specify service status and compare the status and -Status parameter option specified.
-If the status is equal to specfication one, return $TRUE, not return $FALSE
+If the status is equal to specification one, return $TRUE, not return $FALSE
 Some service needs long time to switch status, you can specify interval and times to get status in this function.
-If you test service to need long time to switch, you should spedify -Span option to large number.
+If you test service to need long time to switch, you should specify -Span option to large number.
 
 .PARAMETER SERVICENAME
 Specify name of service you want to get status.
@@ -715,7 +715,7 @@ $result = $FALSE
                 }
 
 
-#The service dose not swith to specified status.
+#The service does not switch to specified status.
 
         IF ($i -ge $UpTo) {
             Write-Log -Id $InfoEventID -Type Information -Message ("Service [$($ServiceName)] exists and status is [$($Service.Status)] now. " +
@@ -752,7 +752,7 @@ Without option (default)
 $TRUE for existence or $FALSE for non-existence.
 
 With -PassThrough option
-$PATH for exisntence(true) or $NULL for non-existence(false)
+$PATH for existence(true) or $NULL for non-existence(false)
 
 With -IfFalseFinalize option
 Exit the function and execute Finalize function in the script if the result is false.
@@ -766,7 +766,7 @@ Specify name string in the logs.
 
 .PARAMETER TYPE
 Specify type of testing path.
-With -Type Log, test log file write permission or make a new log file when the log file dose not exist.
+With -Type Log, test log file write permission or make a new log file when the log file does not exist.
 
 With -NotNullOrEmpty option, return $TRUE or $PATH for $PATH value is not $NULL or empty.
 
@@ -774,7 +774,7 @@ With -NotNullOrEmpty option, return $TRUE or $PATH for $PATH value is not $NULL 
 Specify if you want to force exit and execute Finalize function when the script get false.
 
 .PARAMETER NOMESSAGE
-Specify if you want to supress outputting logs.
+Specify if you want to suppress outputting logs.
 
 .PARAMETER PASSTHROUGH
 Specify if you want to get value $PATH when the result of the path is true. 
@@ -843,7 +843,7 @@ String
 
                 } else {
 
-                Write-Log -ID $InfoEventID -Type Information -Message "$($Name)[$($Path)] dose not exist."
+                Write-Log -ID $InfoEventID -Type Information -Message "$($Name)[$($Path)] does not exist."
                 }
         } 
 
@@ -1103,10 +1103,10 @@ begin {
     $scriptExecUser = ([System.Security.Principal.WindowsIdentity]::GetCurrent()).Name
     $logFormattedDate = (Get-Date).ToString($LogDateFormat)
 
-#PowerShell�ł̓q�A�h�L�������g�̉��s��LF�Ƃ��ď��������
-#�������Ȃ���A����Oracle����̏o�͂�LF&CR�̂��߁AWindows�������ŊJ���Ɖ��s�R�[�h�����݂��Đ�������������Ȃ�
-#����āA�����I��CR��ǉ�����SQLLog�ŉ��s�R�[�h�����݂��Ȃ��悤�ɂ���
-#Sakura Editor���ł͉��s�R�[�h���݂����������������
+#PowerShell ł̓q A h L       g ̉  s  LF Ƃ  ď        
+#       Ȃ   A    Oracle    ̏o ͂ LF&CR ̂  ߁AWindows       ŊJ   Ɖ  s R [ h     ݂  Đ             Ȃ 
+#    āA     I  CR  ǉ     SQLLog ŉ  s R [ h     ݂  Ȃ  悤 ɂ   
+#Sakura Editor   ł͉  s R [ h   ݂                
 
 $logWrite = @"
 `r
@@ -1185,7 +1185,7 @@ function Test-OracleBackUpMode {
     $invokeResult = Invoke-SQL -SQLCommand $DBCheckBackUpMode -SQLName "DBCheckBackUpMode" -SQLLogPath $SQLLogPath
 
    
-    #������z��ɕϊ�����
+    #      z  ɕϊ     
     $sqlLog = $invokeResult.Log -replace "`r","" |  ForEach-Object {$_ -split "`n"}
 
     $normalModeCount = 0
@@ -1259,7 +1259,7 @@ function Test-OracleArchiveLogMode {
         $invokeResult = Invoke-SQL -SQLCommand $DBCheckBackUpMode -SQLName "DBCheckArchiveLogMode" -SQLLogPath $SQLLogPath
     
        
-        #������z��ɕϊ�����
+        #      z  ɕϊ     
         $sqlLog = $invokeResult.Log -replace "`r","" |  ForEach-Object {$_ -split "`n"}
     
         $archiveLogModeCount = 0
