@@ -1,5 +1,5 @@
-﻿#Requires -Version 3.0
-#If you want to use '-PreAction compress or archive' option in FileMaintenance.ps1, install WMF 5.0 or later, and place '#Requires -Version 5.0' insted of '#Requires -Version 3.0'
+#Requires -Version 3.0
+#If you want to use '-PreAction compress or archive' option in FileMaintenance.ps1, install WMF 5.0 or later, and place '#Requires -Version 5.0' instead of '#Requires -Version 3.0'
 #If you want to use '-PreAction compress or archive' option with 7-Zip in FileMaintenance.ps1, do not need to replace.
 
 <#
@@ -37,7 +37,7 @@ If you process multiple folders, can do with Wrapper.ps1
 
 Output log to [Windows Event Log] or [Console] or [Text Log] and specify to suppress or to output individually. 
 
-This scrpit requires PowerShell 3.0 or later.
+This script requires PowerShell 3.0 or later.
 If you run the scripts on Windows Server 2008 or 2008R2, must install latest WMF.
 
 This script can use cmdlet Compress-Archive for '-PreAction compress or archive option'. 
@@ -56,7 +56,7 @@ https://docs.microsoft.com/ja-jp/PowerShell/scripting/install/installing-windows
 
 FileMaintenace.ps1 -TargetFolder C:\TEST -noLog2Console -verbose
 
-Find files in C:\TEST and child folders recuresively.
+Find files in C:\TEST and child folders recursively.
 All logs are not output at console.
 You would confirm getting files to process. 
 
@@ -65,14 +65,14 @@ You would confirm getting files to process.
 
 FileMaintenace.ps1 -TargetFolder C:\TEST -Action Delete
 
-Delete files in C:\TEST and child folders recuresively.
+Delete files in C:\TEST and child folders recursively.
 
 
 .EXAMPLE
 
 FileMaintenace.ps1 -TargetFolder C:\TEST -Action DeleteEmptyFolders
 
-Delete empty folders in C:\TEST and child folders recuresively.
+Delete empty folders in C:\TEST and child folders recursively.
 
 
 .EXAMPLE
@@ -86,7 +86,7 @@ Delete files only in C:\TEST non-recuresively.
 
 FileMaintenace.ps1 -TargetFolder C:\TEST -Action Copy -MoveToFolder C:\TEST1 -Size 10KB -continue
 
-Copy files over than 10KByte to C:\TEST1 recuresively.
+Copy files over than 10KByte to C:\TEST1 recursively.
 If no child folder exists in the destination, make a new folder.
 If a same name file exists in the destination, skip copying and continue to process a next object.
 
@@ -95,17 +95,17 @@ If a same name file exists in the destination, skip copying and continue to proc
 
 FileMaintenace.ps1 -TargetFolder C:\TEST -RegularExpression '^.*\.log$' -PreAction Compress,AddTimeStamp -Action NullClear -Days 10
 
-Find files ending with '.log' and older 10days in C:\TEST recuresively.
+Find files ending with '.log' and older 10days in C:\TEST recursively.
 Create new files compressed and added time stamp to file name from files found.
 New files place in the same folder.
-The files that are found dose not be deleted, but are cleared with null.
+The files that are found does not be deleted, but are cleared with null.
 
 
 .EXAMPLE
 
 FileMaintenace.ps1 -TargetFolder C:\TEST -RegularExpression '^.*\.log$' -PreAction Compress,MoveNewFile -Action Delete -MoveToFolder C:\TEST1 -OverRide -Days 10
 
-Find files ending with '.log' and older 10days in C:\TEST recuresively.
+Find files ending with '.log' and older 10days in C:\TEST recursively.
 Create new files compressed and move to C:\TEST1
 If a same name file exists in the destination, override old one.
 The original files are deleted. 
@@ -115,10 +115,10 @@ The original files are deleted.
 
 FileMaintenace.ps1 -TargetFolder C:\OLD\Log -RegularExpression '^.*\.log$' -Action Delete -ParentRegularExpression '\\OLD\\'
 
-Find files ending with '.log' recuresively.
+Find files ending with '.log' recursively.
 -ParentRegularExpresssion option is specified with regular expression, thus path's backslash\ is escaped with backslash\
 Delete them with '\OLD\' in the rest of the path characters next to the -TargetFolder(C:\OLD\Log)'s strings.
-At the sample blow, 'C:\OLD\Los' dose not match up to -ParentRegularExpression.
+At the sample below, 'C:\OLD\Los' does not match up to -ParentRegularExpression.
 Thus 'C:\OLD\Log\IIS\Current\Infra.log' , 'C:\OLD\Log\Java\Current\Infra.log' and 'C:\OLD\Log\Infra.log' are not deleted.
 
 C:\OLD\Log\IIS\Current\Infra.log
@@ -132,7 +132,7 @@ C:\OLD\Log\Infra.log
 
 FileMaintenace.ps1 -TargetFolder C:\TEST -CommonConfigPath .\CommonConfig.ps1
 
-Find files in C:\TEST and child folders recuresively.
+Find files in C:\TEST and child folders recursively.
 With CommonCOnfig.ps1 setting, event log's IDs are specified.
 
 
@@ -143,7 +143,7 @@ Specify a folder of the target files or the folders placed.
 Specification is required.
 Can specify relative, absolute or UNC path format.
 Relative path format must be starting with 'dot.'
-Wild cards are not accepted shch as asterisk* question? bracket[]
+Wild cards are not accepted such as asterisk* question? bracket[]
 If the path contains bracket[] , specify path literally and do not escape.
 
 
@@ -159,7 +159,7 @@ AddTimeStamp:Create new files with file name added time stamp.
 Archive:Create an archive file from files found. Specify archive file name with -ArchiveFileName option.
 MoveNewFile:place new files in -MoveNewFolder path.
 7z:Specify to use 7-Zip and make .7z(LZMA2) for compress or archive option.
-7zZip:Specify to use 7-Zip and make .zip(Deflate) for compress or arvhice option.
+7zZip:Specify to use 7-Zip and make .zip(Deflate) for compress or archive option.
 
 
 .PARAMETER Action
@@ -171,7 +171,7 @@ Move:Move the files found to -MoveNewFolder path.
 Delete:Delete the files.
 Copy:Copy the files found and place in -MoveNewFolder path.
 DeleteEmptyFolders:Delete empty folders.
-KeepFilesCount:Delete old generation files untill number of files is equal to be specified.
+KeepFilesCount:Delete old generation files until number of files is equal to be specified.
 NullClear:Clear the files found with null.
 
 
@@ -189,7 +189,7 @@ NullClear:Clear the files with null.
 Specify a destination folder of the files found moved to.
 Can specify relative, absolute or UNC path format.
 Relative path format must be starting with 'dot.'
-Wild cards are not accepted shch as asterisk* question? bracket[]
+Wild cards are not accepted such as asterisk* question? bracket[]
 If the path contains bracket[] , specify path literally and do not escape.
 
 
@@ -224,7 +224,7 @@ e.g. [-Size 10MB] is equal to [-Size 10*1024^6]
 
 Specify regular expression to match up to processing files.
 ['.*'] is default, and process all files.
-Argument must be quoted with sigle quote'
+Argument must be quoted with single quote'
 In PowerShell specification, capital and small letter are equal value but, are not (some version?)
 
 
@@ -232,7 +232,7 @@ In PowerShell specification, capital and small letter are equal value but, are n
 
 Specify regular expression to match up to processing path of the files excluding -TargetFolder.
 ['.*'] is default, and process all files.
-Argument must be quoted with sigle quote'
+Argument must be quoted with single quote'
 In PowerShell specification, capital and small letter are equal value but, are not (some version?)
 
 
@@ -246,7 +246,7 @@ https://docs.microsoft.com/ja-jp/dotnet/standard/base-types/substitutions-in-reg
 .PARAMETER Recurse
 
 Specify to process the files or folders in the path recursively or non-recuresively.
-[$TRUE(recuresively)] is default.
+[$TRUE(recursively)] is default.
 
 
 .PARAMETER NoRecurse
@@ -277,7 +277,7 @@ If the file in the destination path is equal or newer than the file in the sourc
 
 .PARAMETER Continue
 
-Specify if you want to skip the process when files exist in -MoveToFolder alredy in moving or copying  process and to process remains.
+Specify if you want to skip the process when files exist in -MoveToFolder already in moving or copying  process and to process remains.
 If the script skips the process, processes remains and terminates with a Warning.
 [$FALSE (terminate with an Error immediately and do not skip)] is default. 
 
@@ -297,7 +297,7 @@ Specify if you want to terminate with a Warning when no file exists in the folde
 
 .PARAMETER CompressedExtString
 
-Specify file extention strings in specifing -PreAction Compress option.
+Specify file extension strings in specifing -PreAction Compress option.
 [.zip] is default.
 
 
@@ -305,7 +305,7 @@ Specify file extention strings in specifing -PreAction Compress option.
 
 Specify time stamp format in specifing -PreAction AddTimeStamp option
 [_yyyyMMdd_HHmmss] is default.
-It is deffernt from -LogDateFormat option.
+It is different from -LogDateFormat option.
 
 
 .PARAMETER KeepFiles
@@ -376,17 +376,17 @@ Specification overrides -Log2File
 Specify the path of text log file.
 Can specify relative, absolute or UNC path format.
 Relative path format must be starting with 'dot.'
-Wild cards are not accepted shch as asterisk* question? bracket[]
+Wild cards are not accepted such as asterisk* question? bracket[]
 If the path contains bracket[] , specify path literally and do not escape.
 [$NULL] is default.
 
-If the log file dose not exist, the script makes a new file.
+If the log file does not exist, the script makes a new file.
 If the log file exists, the script writes log additionally.
 
 
 .PARAMETER LogDateFormat
 
-Specicy time stamp format in the text log.
+Specify time stamp format in the text log.
 [yyyy-MM-dd-HH:mm:ss] is default.
 
 
@@ -480,7 +480,7 @@ Specify Error event id in the log.
 
 .PARAMETER ErrorAsWarning
 
-Specfy if you want to return WARNING exit code when the script terminate with an Error.
+Specify if you want to return WARNING exit code when the script terminate with an Error.
 
 
 .PARAMETER WarningAsNormal
@@ -493,7 +493,7 @@ Specify if you want to return NORMAL exit code when the script terminate with a 
 Specify the users who are allowed to execute the script in regular expression.
 [.*] is default and all users are allowed to execute.
 Parameter must be quoted with single quote'
-Escape the back slash in the separetor of a domain name.
+Escape the back slash in the separator of a domain name.
 example [domain\\.*]
 
 
@@ -634,7 +634,7 @@ Param(
 )
 
 ################# CommonFunctions.ps1 Load  #######################
-# If you want to place CommonFunctions.ps1 in differnt path, modify
+# If you want to place CommonFunctions.ps1 in different path, modify
 
 Try {
     ."$PSScriptRoot\CommonFunctions.ps1"
@@ -658,10 +658,10 @@ function Test-LeafNotExists {
 
 <#
 .SYNOPSIS
- Check the path specified that a file or folder dose NOT exist in the path.
+ Check the path specified that a file or folder does NOT exist in the path.
 
 .DESCRIPTION
- Check the path specified that a file or folder dose NOT exist in the path, and return $TRUE or $FALSE
+ Check the path specified that a file or folder does NOT exist in the path, and return $TRUE or $FALSE
  
 .INPUT
 　Strings of File Path
@@ -707,7 +707,7 @@ Do {
     #Case 7
     IF (-not(Test-Path -LiteralPath $Path)) {
 
-        Write-Log -ID $InfoEventID -Type Information -Message "File [$($Path)] dose not exist."
+        Write-Log -ID $InfoEventID -Type Information -Message "File [$($Path)] does not exist."
         $objectDoseNotExist = $TRUE
         Break
         }
@@ -875,7 +875,7 @@ $parameter = @{
 <#
 some $Action process Object in order, thus sort the objects
 KeepFilesCount: by last write date
-DeleteEmptyFolders: by depth of the file path hierarchy with counting separator in the path for deleteing the deepest folder at first
+DeleteEmptyFolders: by depth of the file path hierarchy with counting separator in the path for deleting the deepest folder at first
 #>
 
 Write-Output $(Switch -Regex ($Action) {
@@ -898,7 +898,7 @@ function ConvertTo-PreActionPath {
 
 <#
 .SYNOPSIS
-Convert to new path with extention .zip or adding time stamp.
+Convert to new path with extension .zip or adding time stamp.
 
 
 
@@ -906,7 +906,7 @@ Convert to new path with extention .zip or adding time stamp.
 Find convert type in the -PreAction option.
 -PreAction Compress, Archive, 7z, 7zZip, AddTimeStamp are supported.
 
-Convert to new path with extention .zip or adding time stamp with the convert type.
+Convert to new path with extension .zip or adding time stamp with the convert type.
 
 
 
@@ -915,8 +915,8 @@ Specify a file path to convert.
 
 
 .PARAMETER DESTINATIONPATH
-Specify a desitination folder path.
-Even if you do not specify -PreAction MoveNewFile, you need specify the desitination path.
+Specify a destination folder path.
+Even if you do not specify -PreAction MoveNewFile, you need specify the destination path.
 
 
 
@@ -1025,7 +1025,7 @@ $ShellName = $PSCommandPath | Split-Path -Leaf
 
 <#
 PreInitialization for basic logging functions
-Already egistered Event Source in Windows Event Log?
+Already registered Event Source in Windows Event Log?
 Log File output path
 Validate Return Codes
 Validate Execution user
@@ -1034,7 +1034,7 @@ Output Script Starting messages
 . Invoke-PreInitialize
 
 
-#If passed PreInitilization, validate only business logics.
+#If passed PreInitialization, validate only business logics.
 
 #Process Switch options
 
@@ -1064,7 +1064,7 @@ $TargetFolder = $TargetFolder |
                             
     } elseIF (-not([String]::IsNullOrEmpty($MoveToFolder))) {
     
-        Write-Log -ID $ErrorEventID -Type Error -Message "Specified -Action [$($Action)] option, must not specifiy -MoveToFolder option."
+        Write-Log -ID $ErrorEventID -Type Error -Message "Specified -Action [$($Action)] option, must not specify -MoveToFolder option."
         Finalize $ErrorReturnCode
         }
 
@@ -1111,8 +1111,8 @@ $TargetFolder = $TargetFolder |
 
    IF (($PreAction -contains 'MoveNewFile') -and (-not($PreAction -match "^(Compress|AddTimeStamp|Archive)$")) ) {
 
-        Write-Log -Type Error -ID $ErrorEventID -Message ("Secified -PreAction MoveNewFile option, " + 
-            "must specify -PreAction Compres or AddTimeStamp or Archive option also. " +
+        Write-Log -Type Error -ID $ErrorEventID -Message ("Specified -PreAction MoveNewFile option, " + 
+            "must specify -PreAction Compress or AddTimeStamp or Archive option also. " +
             "If you want to move the original files, will specify -Action Move option.")
         Finalize $ErrorReturnCode
         }
@@ -1259,7 +1259,7 @@ Param(
 
         IF ($OverRide -and ($OverRideCount -gt 0)) {
             Write-Log -ID $InfoEventID -Type Information -Message ("Specified -OverRide[$($OverRide)] option, " +
-                "thus overrided files in the destination with source files in [$($OverRideCount)] times.")
+                "thus overridden files in the destination with source files in [$($OverRideCount)] times.")
             }
 
         IF (($Continue) -and ($ContinueCount -gt 0)) {
@@ -1320,7 +1320,7 @@ $targets = $TargetFolder | Get-Object -FilterType $filterType
         IF ($NoneTargetAsWarning) {
 
             Write-Log -ID $WarningEventID -Type Warning -Message ("Specified -NoneTargetAsWarning option, " +
-                "thus terminiate $($ShellName) with a Warning.")
+                "thus terminate $($ShellName) with a Warning.")
             $returnCode = $WarningReturnCode                     
             }
 
@@ -1374,14 +1374,14 @@ IF ($PreAction -contains 'Archive') {
 
 :forLoop ForEach ($Target in $targets) {
 <#
-'Goto' state dose not exist in PowerShell, thus no conditional branch in the program.
-Thus use Do/While() state for branch action when errors occure in loop section.
+'Goto' state does not exist in PowerShell, thus no conditional branch in the program.
+Thus use Do/While() state for branch action when errors occur in loop section.
 
-Do/While() loop state evaluating in the end of the loop. In switching to false in evalutating at While(), end the loop.
+Do/While() loop state evaluating in the end of the loop. In switching to false in evaluating at While(), end the loop.
 If set 'While($FALSE)' , Do-While() loop process once.
 If 'Break' in the loop, jump to 'While($FALSE)'
 
-Cases of actions when errors occure in the loop (such as 'Invoke Action Delete but dose not have permission, thus fail to delete)
+Cases of actions when errors occur in the loop (such as 'Invoke Action Delete but does not have permission, thus fail to delete)
 
 Case1 Jump to 'While()' and output the result, and process a next file.
     Break , $ForceEndloog = $TRUE , $ForceFinalize = $FALSE
@@ -1389,7 +1389,7 @@ Case1 Jump to 'While()' and output the result, and process a next file.
 Case2 Jump to 'While()' and output the result, and Finalize for termination
     Break , $ForceEndloog = $TRUE , $ForceFinalize = $TRUE
 
-Case3 Jump to Finalize for temination (dose not output the result)
+Case3 Jump to Finalize for termination (does not output the result)
     Finalize $ErrorReturnCode
 #>
 
@@ -1410,7 +1410,7 @@ Write-Log -ID $InfoLoopStartEventID -Type Information -Message "--- Start proces
 <#
 Create a destinationFolder(child folder of the MoveToFolder) with Target.Object.FullName
 If NoRecurse, destinationFolder will be, thus skip
-Without Action[(Move|Copy)] , dose not need to checke existence of destinationPath
+Without Action[(Move|Copy)] , does not need to check existence of destinationPath
 
 C:\TargetFolder                    :TargetFolder
 C:\TargetFolder\A\B\C              :Target.Object.DirectoryName
@@ -1436,7 +1436,7 @@ Even if NoRecurse, a destinationFolder is needed in Move or Copy action
 
                 Invoke-Action -Type MakeNewFolder -ActionFrom $destinationFolder -ActionError $destinationFolder
 
-#error occure in $Invoke-Action &-Continue $TRUE, $ContinueFlag switch to $TRUE. In the condtion, jump to the next object.
+#error occur in $Invoke-Action &-Continue $TRUE, $ContinueFlag switch to $TRUE. In the condition, jump to the next object.
                 IF ($ContinueFlag) {
                     Break do                
                     }
@@ -1516,7 +1516,7 @@ Even if NoRecurse, a destinationFolder is needed in Move or Copy action
 
                 Invoke-Action -Type Delete -ActionFrom $Target.Object.FullName -ActionError $Target.Object.FullName
 
-#error occure in $Invoke-Action &-Continue $TRUE, $ContinueFlag switch to $TRUE. In the condtion, jump to the next object.
+#error occur in $Invoke-Action &-Continue $TRUE, $ContinueFlag switch to $TRUE. In the condition, jump to the next object.
                 IF ($ContinueFlag) {
                     Break do      
                 }
@@ -1529,7 +1529,7 @@ Even if NoRecurse, a destinationFolder is needed in Move or Copy action
             }
         }
 
-#case7 $Action dose not match up to the cases, it must be internal error
+#case7 $Action does not match up to the cases, it must be internal error
         Default {
             Write-Log -ID $InternalErrorEventID -Type Error -Message "Internal Error at Switch Action section. A bug in regex may cause it."
             $returnCode = $InternalErrorReturnCode
@@ -1568,7 +1568,7 @@ Even if NoRecurse, a destinationFolder is needed in Move or Copy action
         }
 
 
-#case4 $Action dose not match up to the cases, it must be internal error
+#case4 $Action does not match up to the cases, it must be internal error
         Default {
             Write-Log -ID $InternalErrorEventID -Type Error -Message "Internal error at Switch PostAction section. A bug in regex may cause it."
             $returnCode = $InternalErrorReturnCode
